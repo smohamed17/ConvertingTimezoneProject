@@ -1,0 +1,9 @@
+/workspaces/ConvertingTimezoneProject/FlyingTime/obj/Release/net10.0/rpswa.dswa.cache.json
+/workspaces/ConvertingTimezoneProject/FlyingTime/obj/Release/net10.0/FlyingTime.GeneratedMSBuildEditorConfig.editorconfig
+/workspaces/ConvertingTimezoneProject/FlyingTime/obj/Release/net10.0/FlyingTime.AssemblyInfoInputs.cache
+/workspaces/ConvertingTimezoneProject/FlyingTime/obj/Release/net10.0/FlyingTime.AssemblyInfo.cs
+/workspaces/ConvertingTimezoneProject/FlyingTime/obj/Release/net10.0/FlyingTime.csproj.CoreCompileInputs.cache
+/workspaces/ConvertingTimezoneProject/FlyingTime/obj/Release/net10.0/FlyingTime.MvcApplicationPartsAssemblyInfo.cache
+/workspaces/ConvertingTimezoneProject/FlyingTime/obj/Release/net10.0/FlyingTime.RazorAssemblyInfo.cache
+/workspaces/ConvertingTimezoneProject/FlyingTime/obj/Release/net10.0/FlyingTime.RazorAssemblyInfo.cs
+/workspaces/ConvertingTimezoneProject/FlyingTime/obj/Release/net10.0/FlyingTime.sourcelink.json

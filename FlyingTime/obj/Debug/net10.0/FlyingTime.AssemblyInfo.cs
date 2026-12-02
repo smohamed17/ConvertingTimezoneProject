@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("FlyingTime")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+32ca34764d1c9de9264f0894f84d97a594b1e5c9")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+60681c9813eafffbf4cd6c64a8beac62a084e7f6")]
 [assembly: System.Reflection.AssemblyProductAttribute("FlyingTime")]
 [assembly: System.Reflection.AssemblyTitleAttribute("FlyingTime")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

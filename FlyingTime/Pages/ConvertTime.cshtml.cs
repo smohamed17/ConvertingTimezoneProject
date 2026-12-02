@@ -6,11 +6,11 @@ using Microsoft.Data.Sqlite;
 namespace FlyingTime.pages
 {
     
-    public class IndexModel : PageModel
+    public class FlyingTimeModel : PageModel
     {
         public readonly FlyingTimeService _flyingTimeService;
 
-        public IndexModel(FlyingTimeService flyingTimeService)
+        public FlyingTimeModel(FlyingTimeService flyingTimeService)
         {
             _flyingTimeService = flyingTimeService;
         }
@@ -29,10 +29,32 @@ namespace FlyingTime.pages
 
             if (!ModelState.IsValid)
                 return;
+            
             else if {
-                DateTime
+                DateTime selectedDateTime = 
+                    Conversion.SelectedDate.Date.Add(
+                        Conversion.SelectedTime
+                    );
+                Conversion.ConvertedDateTime = 
+                    _flyingTimeService.ConvertTime(
+                        selectedDateTime,
+                        Conversion.SourceTimeZone,
+                        Conversion.DestinationTimeZone
+                    );
             }
 
+            catch (Exception ex)
+                {
+                ErrorMessage = ex.Message;
+            }
+
+        }
+
+        public void LoadTimeZone()
+        {
+            TimeZones = _flyingTimeService 
+            .GetTimeZones()
+            .ToList();
         }
 
 
