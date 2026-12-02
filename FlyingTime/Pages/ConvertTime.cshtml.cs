@@ -1,11 +1,13 @@
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using FlyingTime.Models;
 using FlyingTime.Services;
-using Microsoft.Data.Sqlite;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 
-namespace FlyingTime.pages
+namespace FlyingTime.Pages
 {
-    
     public class FlyingTimeModel : PageModel
     {
         public readonly FlyingTimeService _flyingTimeService;
@@ -16,48 +18,55 @@ namespace FlyingTime.pages
         }
 
         [BindProperty]
+        public FlyingTimeConvert Conversion { get; set; } = new();
 
-        public FlyingTimeConvert Conversion { get; set; }
-
-        public list<TimeZoneInfo> TimeZones { get; set; }
+        public List<TimeZoneInfo> TimeZones { get; set; } = new();
 
         public string? ErrorMessage { get; set; }
 
+        
         public void OnGet()
         {
-            LoadingTimeZone();
+            LoadTimeZones();
+            Conversion.SelectedDate = DateTime.Today;
+        }
+
+        
+        public void OnPost()
+        {
+            LoadTimeZones();
 
             if (!ModelState.IsValid)
+            {
                 return;
-            
-            else if {
-                DateTime selectedDateTime = 
+            }
+
+            try
+            {
+                DateTime selectedDateTime =
                     Conversion.SelectedDate.Date.Add(
                         Conversion.SelectedTime
                     );
-                Conversion.ConvertedDateTime = 
+
+                Conversion.ConvertedDateTime =
                     _flyingTimeService.ConvertTime(
                         selectedDateTime,
                         Conversion.SourceTimeZone,
                         Conversion.DestinationTimeZone
                     );
             }
-
             catch (Exception ex)
-                {
+            {
                 ErrorMessage = ex.Message;
             }
-
         }
 
-        public void LoadTimeZone()
+        
+        public void LoadTimeZones()
         {
-            TimeZones = _flyingTimeService 
-            .GetTimeZones()
-            .ToList();
+            TimeZones = _flyingTimeService
+                .GetTimeZones()
+                .ToList();
         }
-
-
     }
-
 }

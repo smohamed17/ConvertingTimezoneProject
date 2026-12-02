@@ -1,4 +1,4 @@
-@page
+@page "/"
 @model FlyingTime.Pages.FlyingTimeModel
 @{
     ViewData["Title"] = "Flying Timezone Converter";
@@ -15,10 +15,106 @@
         <div class="col-md-5">
             <div class="card shadow p-3">
                 <form method="post">
-                    <div class="mb-2">
-                        <label class="
+                    <div asp-validation-summary="ModelOnly"
+                        class="text-danger mb-2">
                     </div>
+                        <div class="mb-2">
+                            <label asp-for="Conversion.SelectedDate"
+                            class="form-label">
+                            Calender
+                            </label>
+
+                            <input asp-for="Conversion.SelectedDate" 
+                            type="date" class="form-control"/>
+
+                            <span asp-validation-for="Conversion.SelectedDate" class="text-danger">
+                        
+                            </span>
+                        </div>
+                   
+                        <div class="mb-2">
+                            <label asp-for="Conversion.SelectedTime"
+                            class="form-label">
+                            Time
+                            </label>
+
+                            <input asp-for="Conversion.SelectedTime" 
+                            type="time" class="form-control"/>
+
+                            <span asp-validation-for="Conversion.SelectedTime" class="text-danger">
+                            </span>
+                        </div>
+                    
+                        <div class="mb-2">
+                            <label asp-for="Conversion.SourceTimeZone"
+                            class="form-label">
+                            Timezone
+                            </label>
+                            <select asp-for="Conversion.SourceTimeZone" class="form-select">
+                                <option value="">Select Timezone</option>
+                            
+
+                            @foreach (var zone in Model.TimeZones)
+                                {
+                                    <option value="@zone.Id">
+                                        @zone.DisplayName
+                                    </option>
+                                }
+                            </select>
+
+                            <span asp-validation-for="Conversion.SourceTimeZone" class="text-danger">
+
+                            </span>
+                        </div>
+
+                        <div class="mb-2">
+                            <label asp-for="Conversion.DestinationTimeZone" class="form-label">
+                                Destination
+                            </label>
+
+                            <select asp-for="Conversion.DestinationTimeZone" class="form-select">
+                                <option value="">Select Destination</option>
+                                @foreach (var zone in Model.TimeZones)
+                                    {
+                                        <option value="@zone.Id">
+                                            @zone.DisplayName
+                                        </option>
+                                    }
+                            </select>
+
+                            <span asp-validation-for="Conversion.DestinationTimeZone" class="text-danger">
+                            </span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Submitting timezone</button>
+                        
                 </form>
+
+                @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                {
+                    <div class="alert alert-danger">
+                        @Model.ErrorMessage
+                    </div>
+                }
+                else if (Model.Conversion.ConvertedDateTime.HasValue)
+                {
+                    <div class="alert alert-success">
+                        <h4>Selected date and timezone will be provide below!</h4>
+                        <p class="mb-1">
+                            <strong>Date:</strong>
+                            @Model.Conversion.ConvertedDateTime.Value.ToString("MMMM dd, yyyy")
+                        </p>
+                        <p class="mb-0">
+                            <strong>Time:</strong>
+                            @Model.Conversion.ConvertedDateTime.Value.ToString("hh:mm tt")
+                        </p>
+                    </div>
+                }
+
             </div>
         </div>
 </div>
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial"/>
+}
