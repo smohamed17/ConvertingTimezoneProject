@@ -1,0 +1,7 @@
+/workspaces/ConvertingTimezoneProject/FlyingTime/bin/Release/net10.0/publish/FlyingTime
+/workspaces/ConvertingTimezoneProject/FlyingTime/bin/Release/net10.0/publish/appsettings.Development.json
+/workspaces/ConvertingTimezoneProject/FlyingTime/bin/Release/net10.0/publish/appsettings.json
+/workspaces/ConvertingTimezoneProject/FlyingTime/bin/Release/net10.0/publish/FlyingTime.dll
+/workspaces/ConvertingTimezoneProject/FlyingTime/bin/Release/net10.0/publish/FlyingTime.deps.json
+/workspaces/ConvertingTimezoneProject/FlyingTime/bin/Release/net10.0/publish/FlyingTime.runtimeconfig.json
+/workspaces/ConvertingTimezoneProject/FlyingTime/bin/Release/net10.0/publish/FlyingTime.pdb

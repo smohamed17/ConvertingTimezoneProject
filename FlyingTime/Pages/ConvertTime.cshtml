@@ -1,24 +1,24 @@
 @page "/"
 @model FlyingTime.Pages.FlyingTimeModel
 @{
-    ViewData["Title"] = "Flying Timezone Converter";
+    ViewData["Title"] = "Flying Timezone Converter"; <!-- using this title will give be present in the code. -->
 }
 
 <div class="container mt-4">
     <h1 class="text-center mb-3">Flying Timezone Converter</h1>
 
-    <p class="text-center">
+    <p class="text-center"> <!-- this will present the user with a selection of prompts to enter for timezone region. -->
         Please convert any regional time into the local time down below!
     </p>
 
     <div class="row justify-content-center">
-        <div class="col-md-5">
+        <div class="col-md-5"> <!-- creating the borders, shadowing, and different mergins of the text through this section. -->
             <div class="card shadow p-3">
                 <form method="post">
                     <div asp-validation-summary="ModelOnly"
                         class="text-danger mb-2">
                     </div>
-                        <div class="mb-2">
+                        <div class="mb-2"> <!-- uses the conversion of the selected date option. and it will present itself as the calender.  -->
                             <label asp-for="Conversion.SelectedDate"
                             class="form-label">
                             Calender
@@ -31,7 +31,7 @@
                         
                             </span>
                         </div>
-                   
+                   <!-- this focuses on the selected time of the timezone.  -->
                         <div class="mb-2">
                             <label asp-for="Conversion.SelectedTime"
                             class="form-label">
@@ -44,7 +44,7 @@
                             <span asp-validation-for="Conversion.SelectedTime" class="text-danger">
                             </span>
                         </div>
-                    
+                    <!-- this will focuses on the timezone selection of the code. by using the foreach method. -->
                         <div class="mb-2">
                             <label asp-for="Conversion.SourceTimeZone"
                             class="form-label">
@@ -66,7 +66,7 @@
 
                             </span>
                         </div>
-
+<!-- this will pick out the region destination of the code.  -->
                         <div class="mb-2">
                             <label asp-for="Conversion.DestinationTimeZone" class="form-label">
                                 Destination
@@ -89,15 +89,14 @@
                         <button type="submit" class="btn btn-primary">Submitting timezone</button>
                         
                 </form>
-
+<!-- this will present itself as the value check to see if the strings causes errors or not.  -->
                 @if (!string.IsNullOrEmpty(Model.ErrorMessage))
                 {
                     <div class="alert alert-danger">
                         @Model.ErrorMessage
                     </div>
                 }
-                else if (Model.Conversion.ConvertedDateTime.HasValue)
-                {
+                else if (Model.Conversion.ConvertedDateTime.HasValue) 
                     <div class="alert alert-success">
                         <h4>Selected date and timezone will be provide below!</h4>
                         <p class="mb-1">
@@ -115,6 +114,4 @@
         </div>
 </div>
 
-@section Scripts{
-    <partial name="_ValidationScriptsPartial"/>
-}
+
