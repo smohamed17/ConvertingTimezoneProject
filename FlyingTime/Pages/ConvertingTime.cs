@@ -2,7 +2,7 @@ using System;
 using System.ComponentModel.DataAnnotations;
 
 namespace FlyingTime.Models
-{
+{ // this focuses on the models that will be presented on the webpage itself. 
     public class FlyingTimeConvert
     {
         [Required]
@@ -14,9 +14,6 @@ namespace FlyingTime.Models
 
         [Required]
         public string SourceTimeZone { get; set; } = string.Empty;
-
-        [Required]
-        public string DestinationTimeZone { get; set; } = string.Empty;
 
         public DateTime? ConvertedDateTime { get; set; }
     }

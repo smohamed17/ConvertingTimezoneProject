@@ -96,3 +96,4 @@
 /workspaces/ConvertingTimezoneProject/FlyingTime/obj/Release/net10.0/FlyingTime.pdb
 /workspaces/ConvertingTimezoneProject/FlyingTime/obj/Release/net10.0/FlyingTime.genruntimeconfig.cache
 /workspaces/ConvertingTimezoneProject/FlyingTime/obj/Release/net10.0/ref/FlyingTime.dll
+/workspaces/ConvertingTimezoneProject/FlyingTime/obj/Release/net10.0/FlyingTime.csproj.AssemblyReference.cache

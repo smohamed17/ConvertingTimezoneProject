@@ -2,20 +2,18 @@ using System;
 using System.Linq;
 
 namespace FlyingTime.Services
-{
+{ // this will provide the service section of the code by using the source option by ID. 
     public class FlyingTimeService
     {
         public DateTime ConvertTime(
             DateTime selectedDateTime,
-            string sourceZone,
-            string destinationZone)
+            string sourceZone
+            )
         {
             TimeZoneInfo source =
                 TimeZoneInfo.FindSystemTimeZoneById(sourceZone);
 
-            TimeZoneInfo destination =
-                TimeZoneInfo.FindSystemTimeZoneById(destinationZone);
-
+// this will select if it was invalid or ambiguous. making the user try again on entering the prompt. 
             if (source.IsInvalidTime(selectedDateTime))
             {
                 throw new ArgumentException(
@@ -27,7 +25,7 @@ namespace FlyingTime.Services
                 throw new ArgumentException(
                     "The selected time occurs twice because of daylight saving time. Please select another time.");
             }
-
+// this will convert it to the UTC time instead of GMT OR EST time. 
             DateTime utcTime =
                 TimeZoneInfo.ConvertTimeToUtc(
                     DateTime.SpecifyKind(
@@ -36,12 +34,10 @@ namespace FlyingTime.Services
                     source
                 );
 
-            return TimeZoneInfo.ConvertTime(
-                utcTime,
-                destination
-            );
+            return utcTime;
+            
         }
-
+// this will return as an array instead of a list. 
         public TimeZoneInfo[] GetTimeZones()
         {
             return TimeZoneInfo.GetSystemTimeZones().ToArray();

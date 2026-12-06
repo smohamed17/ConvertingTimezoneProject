@@ -54,8 +54,7 @@ namespace FlyingTime.Pages
                 Conversion.ConvertedDateTime =
                     _flyingTimeService.ConvertTime(
                         selectedDateTime,
-                        Conversion.SourceTimeZone,
-                        Conversion.DestinationTimeZone
+                        Conversion.SourceTimeZone
                     );
             }
             catch (Exception ex) // catches any errors that may come up. 

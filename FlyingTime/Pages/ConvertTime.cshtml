@@ -1,5 +1,5 @@
-@page "/"
-@model FlyingTime.Pages.FlyingTimeModel
+@page "/ConvertTime"
+@model FlyingTimeModel
 @{
     ViewData["Title"] = "Flying Timezone Converter"; <!-- using this title will give be present in the code. -->
 }
@@ -66,25 +66,6 @@
 
                             </span>
                         </div>
-<!-- this will pick out the region destination of the code.  -->
-                        <div class="mb-2">
-                            <label asp-for="Conversion.DestinationTimeZone" class="form-label">
-                                Destination
-                            </label>
-
-                            <select asp-for="Conversion.DestinationTimeZone" class="form-select">
-                                <option value="">Select Destination</option>
-                                @foreach (var zone in Model.TimeZones)
-                                    {
-                                        <option value="@zone.Id">
-                                            @zone.DisplayName
-                                        </option>
-                                    }
-                            </select>
-
-                            <span asp-validation-for="Conversion.DestinationTimeZone" class="text-danger">
-                            </span>
-                        </div>
 
                         <button type="submit" class="btn btn-primary">Submitting timezone</button>
                         
@@ -96,7 +77,7 @@
                         @Model.ErrorMessage
                     </div>
                 }
-                else if (Model.Conversion.ConvertedDateTime.HasValue) 
+                else if (Model.Conversion.ConvertedDateTime.HasValue) {
                     <div class="alert alert-success">
                         <h4>Selected date and timezone will be provide below!</h4>
                         <p class="mb-1">
