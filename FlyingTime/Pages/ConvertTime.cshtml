@@ -53,7 +53,8 @@
                             <select asp-for="Conversion.SourceTimeZone" class="form-select">
                                 <option value="">Select Timezone</option>
                             
-
+                        <!-- this will use the timezoneinfo to display the options on the webpage 
+                        and uses the option feature to let the user decide on the timezone, they have selected. -->
                             @foreach (var zone in Model.TimeZones)
                                 {
                                     <option value="@zone.Id">
@@ -66,7 +67,7 @@
 
                             </span>
                         </div>
-
+                <!-- by pressing this submit button, it will display the timezones' date, time, and region of that timezone.-->
                         <button type="submit" class="btn btn-primary">Submitting timezone</button>
                         
                 </form>
@@ -76,7 +77,7 @@
                     <div class="alert alert-danger">
                         @Model.ErrorMessage
                     </div>
-                }
+                } 
                 else if (Model.Conversion.ConvertedDateTime.HasValue) {
                     <div class="alert alert-success">
                         <h4>Selected date and timezone will be provide below!</h4>
@@ -84,11 +85,16 @@
                             <strong>Date:</strong>
                             @Model.Conversion.ConvertedDateTime.Value.ToString("MMMM dd, yyyy")
                         </p>
-                        <p class="mb-0">
+                        <p class="mb-1">
                             <strong>Time:</strong>
                             @Model.Conversion.ConvertedDateTime.Value.ToString("hh:mm tt")
                         </p>
-                    </div>
+                        <p class="mb-0">
+                            <strong>Region:</strong>
+                            @Model.Conversion.SourceTimeZone;
+                        </p>
+                    </div> <!-- this code above me will convert the timezone into three sections,
+                    which are the Date, Time, and Region of the timzeone itself. Using the else if method.-->
                 }
 
             </div>

@@ -1,5 +1,7 @@
-html {
+html { /* this is the main style of the webpage itself  */
   font-size: 14px;
+  position:relative;
+  min-height: 100%;
 }
 
 @media (min-width: 768px) {
@@ -8,45 +10,82 @@ html {
   }
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
-}
-
+/* this is the body page of the webpage  */
 body {
   margin-bottom: 80px;
   background-color: lightblue;
   background-image: url('/images/clock-1.jpg');
+  font-family: 'Times New Roman', Times, serif;
 }
 
+.row {
+  justify-content: center;
+}
+/* this highlights the headers of the webpage  */
 h1 {
   color: lightcoral;
   font-family: 'Times New Roman', Times, serif;
-  font-size: 20;
+  font-size: 28px;
   font-weight: bold;
+  text-align: center;
 }
 
+h4 {
+  background-color: darkmagenta;
+  padding: 10px;
+  color: azure;
+  border-radius: 8px;
+}
+/* this highlights the paragraphs and div's styles of the webpage  */
 p {
-  color: darkmagenta;
+  color: rgb(0, 139, 132);
   font-family: 'Times New Roman', Times, serif;
-  font-size: 16
+  font-size: 16px;
 }
 
 div {
   color: darkcyan;
   font-family: 'Times New Roman', Times, serif;
-  font-size: 12;
+  font-size: 12px;
+}
+/* this happens after you've submitted the convert  */
+.card {
+  background-color: green;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 10px #00000020
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+.form-label {
+  color: rgb(255, 24, 132);
+  font-weight: bold;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+.navbar {
+  background-color: #ff18d9;
+  padding: 10px;
+}
+
+button {
+  background-color: rgb(76, 96, 161);
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+}
+
+button:hover {
+  background-color: darkcyan;
+}
+/* this highlights the smaller details of the webpage itself and displaying the results.  */
+.form-control,.form-select {
+  border-radius: 12px;
+  border: 1px solid blueviolet;
+}
+
+.alert-success {
+  background-color: darkolivegreen;
+  color: rgb(255, 12, 202);
+  border-radius: 12px;
+  padding: 15px;
 }
